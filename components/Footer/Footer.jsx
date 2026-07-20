@@ -17,27 +17,49 @@ import {
 } from "react-icons/fa6";
 
 const quickLinks = [
-  "Home",
-  "Shop",
-  "Categories",
-  "Best Sellers",
-  "Contact",
+  {
+    title: "Home",
+    href: "/",
+  },
+  {
+    title: "Shop",
+    href: "/shop",
+  },
+  {
+    title: "Categories",
+    href: "/#featured-categories",
+  },
+  {
+    title: "Best Sellers",
+    href: "/#best-sellers",
+  },
+  {
+    title: "Contact",
+    href: "/contact",
+  },
 ];
 
 const supportLinks = [
-  "FAQ",
-  "Shipping",
-  "Returns",
-  "Privacy Policy",
-  "Terms & Conditions",
-];
-
-const categoryLinks = [
-  "Electronics",
-  "Fashion",
-  "Accessories",
-  "Footwear",
-  "Lifestyle",
+  {
+    title: "Cart",
+    href: "/cart",
+  },
+  {
+    title: "Checkout",
+    href: "/checkout",
+  },
+  {
+    title: "Login",
+    href: "/login",
+  },
+  {
+    title: "Register",
+    href: "/register",
+  },
+  {
+    title: "FAQ",
+    href: "/contact",
+  },
 ];
 
 const socialLinks = [
@@ -61,18 +83,20 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 text-white">
-
-      <div className="mx-auto max-w-[1320px] px-6 py-20 lg:px-8">
+    <footer
+      id="footer"
+      className="bg-slate-950 text-white"
+    >
+      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
 
         <div className="grid gap-14 md:grid-cols-2 lg:grid-cols-4">
 
           {/* Brand */}
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.55 }}
             viewport={{ once: true }}
           >
 
@@ -80,15 +104,24 @@ export default function Footer() {
               href="/"
               className="text-4xl font-black tracking-tight"
             >
-              <span className="text-white">Trend</span>
-              <span className="text-emerald-500">Mart</span>
+              <span className="text-white">
+                Trend
+              </span>
+
+              <span className="text-emerald-500">
+                Mart
+              </span>
+
             </Link>
 
             <p className="mt-6 leading-8 text-slate-400">
 
-              Discover premium fashion, electronics and lifestyle
-              essentials carefully selected for modern shoppers.
-              Quality, style and trust — all in one place.
+              Discover premium fashion,
+              electronics and lifestyle
+              essentials carefully selected
+              for modern shoppers. Quality,
+              style and trust — all in one
+              place.
 
             </p>
 
@@ -97,15 +130,18 @@ export default function Footer() {
             <div className="mt-8 flex items-center gap-4">
 
               {socialLinks.map((item, index) => {
+
                 const Icon = item.icon;
 
                 return (
                   <a
                     key={index}
                     href={item.href}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 transition-all duration-300 hover:border-emerald-500 hover:bg-emerald-500"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 transition-all duration-300 hover:border-emerald-500 hover:bg-emerald-500 hover:shadow-lg"
                   >
+
                     <Icon size={18} />
+
                   </a>
                 );
               })}
@@ -113,37 +149,44 @@ export default function Footer() {
             </div>
 
           </motion.div>
-                    {/* Quick Links */}
+
+          {/* Quick Links */}
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
 
-            <h3 className="mb-6 text-xl font-bold">Quick Links</h3>
+            <h3 className="mb-7 text-xl font-bold">
+
+              Quick Links
+
+            </h3>
 
             <ul className="space-y-4">
 
               {quickLinks.map((link) => (
-                <li key={link}>
+
+                <li key={link.title}>
 
                   <Link
-                    href="#"
+                    href={link.href}
                     className="group inline-flex items-center gap-2 text-slate-400 transition-colors duration-300 hover:text-emerald-400"
                   >
 
                     <ArrowRight
                       size={16}
-                      className="transition-transform duration-300 group-hover:translate-x-1"
+                      className="transition-transform duration-300 group-hover:translate-x-2"
                     />
 
-                    {link}
+                    {link.title}
 
                   </Link>
 
                 </li>
+
               ))}
 
             </ul>
@@ -153,50 +196,57 @@ export default function Footer() {
           {/* Customer Support */}
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.65 }}
             viewport={{ once: true }}
           >
 
-            <h3 className="mb-6 text-xl font-bold">Customer Support</h3>
+            <h3 className="mb-7 text-xl font-bold">
+
+              Customer Support
+
+            </h3>
 
             <ul className="space-y-4">
 
               {supportLinks.map((link) => (
-                <li key={link}>
+
+                <li key={link.title}>
 
                   <Link
-                    href="#"
+                    href={link.href}
                     className="group inline-flex items-center gap-2 text-slate-400 transition-colors duration-300 hover:text-emerald-400"
                   >
 
                     <ArrowRight
                       size={16}
-                      className="transition-transform duration-300 group-hover:translate-x-1"
+                      className="transition-transform duration-300 group-hover:translate-x-2"
                     />
 
-                    {link}
+                    {link.title}
 
                   </Link>
 
                 </li>
+
               ))}
 
             </ul>
 
           </motion.div>
-
-          {/* Contact */}
+                    {/* Contact */}
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9 }}
+            transition={{ duration: 0.7 }}
             viewport={{ once: true }}
           >
 
-            <h3 className="mb-6 text-xl font-bold">Contact Us</h3>
+            <h3 className="mb-7 text-xl font-bold">
+              Contact Us
+            </h3>
 
             <div className="space-y-5">
 
@@ -207,7 +257,7 @@ export default function Footer() {
                   className="mt-1 text-emerald-500"
                 />
 
-                <span className="text-slate-400">
+                <span className="leading-7 text-slate-400">
                   Islamabad, Pakistan
                 </span>
 
@@ -220,9 +270,12 @@ export default function Footer() {
                   className="text-emerald-500"
                 />
 
-                <span className="text-slate-400">
+                <a
+                  href="tel:+923001234567"
+                  className="text-slate-400 transition hover:text-emerald-400"
+                >
                   +92 300 1234567
-                </span>
+                </a>
 
               </div>
 
@@ -233,9 +286,12 @@ export default function Footer() {
                   className="text-emerald-500"
                 />
 
-                <span className="text-slate-400">
+                <a
+                  href="mailto:support@trendmart.com"
+                  className="text-slate-400 transition hover:text-emerald-400"
+                >
                   support@trendmart.com
-                </span>
+                </a>
 
               </div>
 
@@ -249,14 +305,14 @@ export default function Footer() {
 
         <div className="mt-16 border-t border-slate-800 pt-8">
 
-          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+          <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
 
             <p className="text-sm text-slate-500">
               © 2026 TrendMart. All rights reserved.
             </p>
 
             <p className="text-sm text-slate-500">
-              Designed & Developed with ❤️ using Next.js & Tailwind CSS
+              Designed & Developed with ❤️ using Next.js, React & Tailwind CSS
             </p>
 
           </div>

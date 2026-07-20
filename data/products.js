@@ -3,7 +3,10 @@ export const products = [
     id: 1,
     slug: "apple-watch-series-9",
     category: "Smart Watch",
+    brand: "Apple",
     title: "Apple Watch Series 9",
+    description:
+      "Premium smartwatch with advanced health tracking and seamless Apple integration.",
     image: "/images/products/watchn.jpg",
     price: 399,
     oldPrice: 499,
@@ -18,7 +21,10 @@ export const products = [
     id: 2,
     slug: "sony-wh-1000xm5",
     category: "Headphones",
+    brand: "Sony",
     title: "Sony WH-1000XM5",
+    description:
+      "Industry-leading wireless noise-cancelling headphones with premium sound quality.",
     image: "/images/products/headphonesn.jpg",
     price: 299,
     oldPrice: 349,
@@ -33,7 +39,10 @@ export const products = [
     id: 3,
     slug: "nike-air-max",
     category: "Shoes",
+    brand: "Nike",
     title: "Nike Air Max",
+    description:
+      "Comfortable and stylish running shoes designed for everyday performance.",
     image: "/images/products/shoesn.jpg",
     price: 179,
     oldPrice: 239,
@@ -48,7 +57,10 @@ export const products = [
     id: 4,
     slug: "macbook-air-m3",
     category: "Laptop",
+    brand: "Apple",
     title: "MacBook Air M3",
+    description:
+      "Powerful and lightweight laptop featuring Apple's latest M3 chip.",
     image: "/images/products/laptopn.jpg",
     price: 1299,
     oldPrice: 1499,

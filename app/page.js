@@ -10,7 +10,7 @@ import Footer from "@/components/Footer/Footer";
 export default function Home() {
   return (
     <>
-      <Navbar />
+      
 
 <Hero />
 
@@ -26,7 +26,7 @@ export default function Home() {
 
   <Newsletter />
 
-<Footer/>
+
 
 
 

@@ -7,50 +7,64 @@ import { ArrowRight } from "lucide-react";
 export default function CategoryCard({ category }) {
   return (
     <motion.article
-      whileHover={{ y: -10 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-      className="group relative overflow-hidden rounded-3xl bg-white shadow-lg transition-all duration-500 hover:shadow-2xl"
+      transition={{ duration: 0.3 }}
+      className="group relative overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-lg transition-all duration-300 hover:border-slate-300 hover:shadow-[0_20px_45px_rgba(15,23,42,0.08)]"
     >
-      <div className="relative h-[290px] w-full overflow-hidden">
+      {/* Image */}
+
+      <div className="relative h-[320px] overflow-hidden">
 
         <Image
           src={category.image}
           alt={category.title}
           fill
           sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 25vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
 
-        {/* Premium Gradient Overlay */}
+        {/* Overlay */}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent transition-all duration-500 group-hover:from-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent transition-all duration-300 group-hover:from-black/75" />
 
         {/* Content */}
 
-       <div className="absolute bottom-0 w-full p-6 text-center">
+        <div className="absolute bottom-0 w-full p-7 text-center">
 
-          <p className="text-sm font-medium tracking-wide text-gray-200">
+          <p className="text-sm font-medium tracking-[1px] text-slate-200">
+
             {category.products}
+
           </p>
 
-          <h3 className="mt-2 text-2xl font-bold text-white">
+          <h3 className="mt-2 text-[28px] font-bold tracking-tight text-white">
+
             {category.title}
+
           </h3>
 
-          <div className="mt-5 flex justify-center">
-  <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 group-hover:bg-emerald-600">
-    Shop Now
+          {/* Button */}
 
-    <ArrowRight
-      size={18}
-      className="transition-transform duration-300 group-hover:translate-x-1"
-    />
-  </div>
-</div>
+          <div className="mt-6 flex justify-center">
+
+            <div className="group/button inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/15 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-emerald-600 hover:shadow-lg">
+
+              <span className="transition-transform duration-300 group-hover/button:-translate-x-1">
+                Shop Now
+              </span>
+
+              <ArrowRight
+                size={17}
+                className="transition-transform duration-300 group-hover/button:translate-x-2"
+              />
+
+            </div>
+
+          </div>
 
         </div>
 
       </div>
+
     </motion.article>
   );
 }

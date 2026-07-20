@@ -7,16 +7,16 @@ import { categories } from "@/data/categories";
 const sectionVariants = {
   hidden: {
     opacity: 0,
-    y: 50,
+    y: 40,
   },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.7,
+      duration: 0.6,
       ease: "easeOut",
       when: "beforeChildren",
-      staggerChildren: 0.15,
+      staggerChildren: 0.12,
     },
   },
 };
@@ -24,7 +24,7 @@ const sectionVariants = {
 const cardVariants = {
   hidden: {
     opacity: 0,
-    y: 40,
+    y: 30,
   },
   visible: {
     opacity: 1,
@@ -38,51 +38,70 @@ const cardVariants = {
 
 export default function FeaturedCategories() {
   return (
-    <section className="bg-white py-24 lg:py-28">
-      <div className="mx-auto max-w-[1320px] px-6 lg:px-8">
+    <section
+  id="featured-categories"
+  className="bg-white py-24 lg:py-28"
+>
+
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
         {/* Heading */}
-      <motion.div
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.3 }}
-  variants={sectionVariants}
-  className="mx-auto mb-16 flex max-w-3xl flex-col items-center text-center"
->
-          <span className="text-sm font-semibold uppercase tracking-[4px] text-emerald-600">
+
+        <motion.div
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="mx-auto mb-20 flex max-w-3xl flex-col items-center text-center"
+        >
+
+          <span className="inline-flex rounded-full bg-emerald-100 px-5 py-2 text-sm font-semibold uppercase tracking-[3px] text-emerald-700">
+
             Shop By Category
+
           </span>
 
-       <h2 className="mt-3 text-4xl font-extrabold text-slate-900 md:text-5xl">
+          <h2 className="mt-5 text-4xl font-black tracking-tight text-slate-900 md:text-5xl">
+
             Featured Categories
+
           </h2>
 
- <p  className="mt-6 max-w-2xl text-center text-lg leading-relaxed text-slate-600">
-  Explore our premium collections carefully selected
-  <br className="hidden md:block" />
-  to match your everyday lifestyle and fashion needs.
-</p>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
+
+            Explore our premium collections carefully selected to match your everyday lifestyle and fashion needs.
+
+          </p>
+
         </motion.div>
 
-        {/* Cards */}
+        {/* Categories Grid */}
+
         <motion.div
           variants={sectionVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4"
         >
+
           {categories.map((category) => (
+
             <motion.div
               key={category.id}
               variants={cardVariants}
             >
+
               <CategoryCard category={category} />
+
             </motion.div>
+
           ))}
+
         </motion.div>
 
       </div>
+
     </section>
   );
 }
