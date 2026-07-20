@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar/Navbar";
+
 import Hero from "@/components/Hero/Hero";
 import FeaturedCategories from "@/components/FeaturedCategories/FeaturedCategories";
 import FeaturedProducts from "@/components/FeaturedProducts/FeaturedProducts";
